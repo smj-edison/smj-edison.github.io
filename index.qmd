@@ -1,15 +1,7 @@
 ---
-title: "smj-edison"
-listing:
-  contents: posts
-  feed: true
-  sort: "date desc"
-  type: default
-  categories: true
-  sort-ui: false
-  filter-ui: false
-page-layout: full
-title-block-banner: true
+title: "Mason Jones"
+about:
+  template: solana
 ---
 
-
+Hi, I'm Mason. Write a short introduction about yourself here.

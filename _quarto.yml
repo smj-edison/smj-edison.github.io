@@ -3,15 +3,16 @@ project:
 
 website:
   description: "A blog built with Quarto"
-  site-url: https://smj-edison.github.io
+  site-url: https://masonjones.name
   title: "smj-edison"
   navbar:
     right:
-      - about.qmd
+      - text: Blog
+        href: blog.qmd
       - icon: github
         href: https://github.com/smj-edison
-      - icon: bluesky
-        href: https://bsky.app/
+      - icon: linkedin
+        href: https://www.linkedin.com/in/masonjones42/
 format:
   html:
     theme:
