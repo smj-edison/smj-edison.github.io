@@ -6,3 +6,9 @@ freeze: true
 
 # Enable banner style title blocks
 title-block-banner: true
+
+# Allow for giscus comments.
+comments:
+  giscus:
+    repo: smj-edison/smj-edison.github.io
+    category: "Blog comments"

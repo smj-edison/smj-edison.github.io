@@ -4,7 +4,7 @@ project:
 website:
   description: "A blog built with Quarto"
   site-url: https://masonjones.name
-  title: "smj-edison"
+  title: "Mason Jones"
   navbar:
     right:
       - text: Blog
@@ -16,6 +16,6 @@ website:
 format:
   html:
     theme:
-      - cosmo
+      - pulse
       - brand
     css: styles.css
