@@ -4,4 +4,4 @@ about:
   template: solana
 ---
 
-Hi, I'm Mason. Write a short introduction about yourself here.
+Hi! My name is Mason Jones. I'm interested in systems programming and music, which has led me down many rabbit holes.
