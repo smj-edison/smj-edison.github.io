@@ -1,0 +1,20 @@
+project:
+  type: website
+
+website:
+  description: "A blog built with Quarto"
+  site-url: https://smj-edison.github.io
+  title: "smj-edison"
+  navbar:
+    right:
+      - about.qmd
+      - icon: github
+        href: https://github.com/smj-edison
+      - icon: bluesky
+        href: https://bsky.app/
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
