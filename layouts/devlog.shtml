@@ -16,18 +16,18 @@
 		}
 		
 		.feed>div[id]:target {
-			animation: pulse-div 2s ease-in-out 1 forwards;
+			animation: pulse-div 1s ease-in-out 1 forwards;
 		}
 		
 		@keyframes pulse-div {
 			
 			0%,
 			100% {
-				background-color: #222;
+				background-color: #eee;
 			}
 			
 			50% {
-				background-color: #111;
+				background-color: #ddd;
 			}
 		}
 	</style>

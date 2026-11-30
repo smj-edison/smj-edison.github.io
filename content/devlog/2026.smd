@@ -1,0 +1,31 @@
+---
+.title = "Devlog - 2026",
+.date = .date("2026-01-01T00:00:00"),
+.layout = "devlog.shtml",
+---
+[]($section.id('about'))
+# About Devlogs
+
+It takes a lot of time to do a proper write-up, which means that I probably won't do a write-up that often. It's much more sustainable to instead jot down some findings when I run into them! I guess it's Twitter except if it were 1995? You can [subscribe to the latest devlog via RSS]($link.page('devlog').alternative('rss')).
+
+## [Hunting down lost provenance]($section.id("2026-11-29"))
+I've been trying to figure out why I keep losing line and file numbers in [Zicl](https://github.com/smj-edison/zicl), but I've been a bit lazy lately, so I had Claude track down the problem. It turns out that my caching layer for script parsing too aggressively deduplicates the same lines of code. It's gotten to the point where the caching layer doesn't really do anything useful anymore, and now that I have the `Shimmerable` API well settled, I think it's time to switch from the cache layer to shimmering the script object, so I'm currently ripping out the cache layer (good riddance).
+
+## [Shimmerable parameter aliasing]($section.id("2026-11-28"))
+So... there's a really nasty bug that has been lurking in my design for a bit. Consider the following command implementation:
+
+```zig
+fn doSomething(interp: *Interp, args: []Shimmerable) !void {
+    const list_arg = try List.shimmerFrom(null, &args[1]);
+    const number_arg = try Integer.shimmerFrom(null, &args[2]);
+    // Do stuff.
+}
+```
+
+If I run this command with
+```
+set x 123
+doSomething $x $x
+```
+
+Then `list_arg` will have a pointer to `x` as a `List`, but `number_arg` will have a pointer to `x` as an integer. This means that they both have a different pointer type to the same object! This is very bad. Normal Tcl actually was bitten by this a few times, but they rewrote their code to avoid it. I can't really take that approach with Zicl though, since Zicl is OOM recoverable, which means that I have to do all shimmering up-front before I get into a logic section (I'm hoping to write about how I do OOM-safe "transactions" in the future). So, I decided that since I already have `Shimmerable`, I can just never shimmer if an object is shared. This actually wasn't too terrible performance wise! The biggest issue was that there's a couple places where shimmer writeback doesn't happen, especially with command evaluation. I ended up having Claude write some benchmarks, and had it write some shimmer writeback code at strategic places. I think it ended up being like 10% slower, so not necessarily ideal, but better than not being correct. Besides, I should easily be able to get that performance back many times over with a proper bytecode VM and shapes. Heck, chances are I'll get that performance back by just removing the caching layer for script parsing.

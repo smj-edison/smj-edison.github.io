@@ -15,6 +15,14 @@ pre {
   padding: 10px 5px;
 }
 
+pre code:not([class]) {
+  display: block;
+}
+code:not([class]) {
+  background-color: #eee;
+  padding: 0.1em;
+}
+
 code.ziggy {
   color: var(--cyan);
 }
@@ -34,4 +42,38 @@ code.ziggy .numeric.constant {
 
 code.ziggy .function {
   color: var(--blue);
+}
+
+code.zig .comment {
+  color: #008000;
+}
+
+code.zig .constant_builtin,
+code.zig .type_builtin,
+code.zig .keyword,
+code.zig .keyword_exception,
+code.zig .keyword_function {
+  color: #0000FF;
+}
+
+code.zig .constant {
+  color: #267F99;
+}
+
+code.zig .number {
+  color: #098658;
+}
+
+code.zig .string {
+  color: #A31515;
+}
+
+code.zig .constant.variable,
+code.zig .constant.variable_parameter {
+  color: #001080;
+}
+
+code.zig .constant.function,
+code.zig .constant.function_call {
+  color: #795E26;
 }
